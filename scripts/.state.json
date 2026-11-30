@@ -1,16 +1,16 @@
 {
   "sources": {
     "official-docs": {
-      "hash": "468a11b1c1889729b23ace48a74eaf1cd2e720eac14709ca02b750a34db6e272",
-      "last_checked": "2026-11-23T08:15:41.107602+00:00"
+      "hash": "1c87ddefe48af186c0cdc53c00897e8a41a2f0a464762f40ecfc47a673c230d9",
+      "last_checked": "2026-11-30T08:16:16.201581+00:00"
     },
     "releases": {
-      "hash": "2f2476155f58fb6e8b92ef05399588a6bf4b49bed12cf0958cfa7ef6cf6189c1",
-      "last_checked": "2026-11-23T08:15:41.736035+00:00"
+      "hash": "f65f7bd53a765af0780635cd2ecd759f30d6c1f7713f45679b15873245da7904",
+      "last_checked": "2026-11-30T08:16:16.550680+00:00"
     },
     "changelog": {
-      "hash": "929c02e67a86dcde07f2702ab9820312315ba79bf0ba0c4926bae6cbc91d7879",
-      "last_checked": "2026-11-23T08:15:41.772276+00:00"
+      "hash": "33102e798d1f3a0fcfcd981327d0447e356f00a2695cf6198f999b6f50e6090f",
+      "last_checked": "2026-11-30T08:16:16.629951+00:00"
     },
     "skills-repo": {
       "hash": "09eb98b16dd8ca03144f9f8d7f1e1d3c7c7868a71a4a6a446d085370a8174b7a",
@@ -21,5 +21,5 @@
       "last_checked": "2026-10-26T08:27:56.846936+00:00"
     }
   },
-  "last_run": "2026-11-23T08:15:42.228653+00:00"
+  "last_run": "2026-11-30T08:16:16.811699+00:00"
 }

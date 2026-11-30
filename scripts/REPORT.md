@@ -1,4 +1,4 @@
-# Update Monitor Report — 2026-11-23
+# Update Monitor Report — 2026-11-30
 
 ## official-docs (Claude Code Official Docs Index)
 **Estado:** Cambios detectados
@@ -20,7 +20,7 @@
 > - [Claude Code changelog](https://code.claude.com/docs/en/changelog.md): Release notes for Claude Code, including new features, improvements, and bug fixes by version.
 > 
 > #### Core concepts
-> ... (398 more lines)
+> ... (426 more lines)
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
@@ -44,38 +44,36 @@
 
 **Resumen:**
 > Release content updated:
+> ### v2.1.332
+> ## What's changed
+> 
+> - Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names
+> - Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
+> - Added "Always deliver" to the prompt for held messages from other sessions
+> - Added a footer line that stays while a flagged message has your session on a different model, until
+> 
+> ### v2.1.331
+> ## What's changed
+> 
+> - Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS
+> - Added `oidc.groups_jsonpath` to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)
+> - Added an API connectivity section to `claude doctor` that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested
+> - Added a n
+> 
 > ### v2.1.330
 > ## What's changed
 > 
 > - Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway
-> - Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`
-> - Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the s
-> 
-> ### v2.1.329
-> ## What's changed
-> 
-> - Added a trust dialog warning that says where a folder's hooks are declared
-> - Added a warning in the conversation, in Claude Desktop and other non-interactive hosts, when hooks in managed settings fail to load
-> - Added this session's scheduled tasks, `/loop` wakeups, the goal and this conversation's forks to `/tasks`; x stops one after asking
-> - Added a "Server message" row to a server's page in `/mcp` that shows the JSON-RPC error message of a remote HTTP MCP server that refus
-> 
-> ### v2.1.328
-> ## What's changed
-> 
-> - Added auto mode for Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude apps gateway; interactive sessions with no permission mode start in it
-> - Added `"onFailure": "block"` for `mcp_tool` hooks, as for command and HTTP hooks: a hook whose call fails blocks the action
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
 - `guides/agents.md`
 - `guides/commands.md`
 - `guides/hooks.md`
-- `guides/rules.md`
 - `guides/settings.md`
 - `guides/skills.md`
 - `templates/agent-template.md`
 - `templates/command-template.md`
-- `templates/rule-template.md`
 - `templates/skill-template.md`
 
 ---
@@ -86,21 +84,21 @@
 
 **Resumen:**
 > Changelog updated:
-> ## 2.1.330
+> ## 2.1.332
 > 
-> - Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway
-> - Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`
-> - Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the short one shows an error or a script reads values from it
-> - Self-hosted runner: Added `--start-dir` / `SELF_HOSTED_RUNNER_START_DIR` to have Claude start its work in a folder of a repository, while settings and hooks load as without it
-> - Added a notice in cloud and self-hosted runner sessions when a plugin marketplace can't be fetched because its repository isn't one of the session's
-> - Self-hosted runner: Added a notice when Anthropic-managed git refuses a plugin's own repository, naming the plugin and what to do
-> - Added `commandPrinted` to `claude plugin install --json` results, true when the plugin's install command wrote to stderr, and `commandFailed` when it exited with an error, was killed or timed out
-> - Added `claude_code_self_hosted_runner_order_to_registered_seconds` to the self-hosted runner's `/metrics`: seconds from work order issued to registration accepted, on orchestrator-spawned runners
-> - Added `claude_code_self_hosted_runner_order_to_first_session_seconds` to the self-hosted runner's `/metrics`: seconds from work order to first session handed over, on runners started for a session
-> - Fixed Claude Code freezing for up to several minutes right after compacting a very long conversation
-> - Fixed WebFetch freezing the session for minutes on some pages, and returning an empty result for some others
-> - Fixed `ExitWorktree` and the worktree exit dialog deleting a worktree that another running Claude Code session was working in
-> - Fixed changes to user settings being lost when several Claude Code processes saved them at the same time
+> - Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names
+> - Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
+> - Added "Always deliver" to the prompt for held messages from other sessions
+> - Added a footer line that stays while a flagged message has your session on a different model, until you pick one with `/model`
+> - Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on
+> - Added a warning in VS Code and Desktop's Code tab when part of a session couldn't be saved, saying how to save it with `/compact`
+> - Added a notice in VS Code and Desktop's Code tab when a resumed session's earlier messages weren't loaded, as the terminal already shows
+> - Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you're signed in with a claude.ai account
+> - Fixed `claude auth login` reporting `Login successful.` when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk
+> - Fixed Read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a `.env` mounted by a locked secrets manager; the read now fails after 20 seconds
+> - Fixed turns ending in "Prompt is too long" after repeated auto-compaction failures when one more compaction at the context limit could have kept them going
+> - Fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary
+> - Fixed a freeze when a permission rule or hook condition with several wildcards was checked against a long command
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
