@@ -1,4 +1,4 @@
-# Update Monitor Report — 2026-11-30
+# Update Monitor Report — 2026-12-07
 
 ## official-docs (Claude Code Official Docs Index)
 **Estado:** Cambios detectados
@@ -20,7 +20,7 @@
 > - [Claude Code changelog](https://code.claude.com/docs/en/changelog.md): Release notes for Claude Code, including new features, improvements, and bug fixes by version.
 > 
 > #### Core concepts
-> ... (426 more lines)
+> ... (425 more lines)
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
@@ -44,37 +44,33 @@
 
 **Resumen:**
 > Release content updated:
-> ### v2.1.332
+> ### v2.1.337
 > ## What's changed
 > 
-> - Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names
-> - Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
-> - Added "Always deliver" to the prompt for held messages from other sessions
-> - Added a footer line that stays while a flagged message has your session on a different model, until
+> - Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
+> - Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
+> - Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
+> - Added `built_in` to the MCP server details that hooks 
 > 
-> ### v2.1.331
+> ### v2.1.336
 > ## What's changed
 > 
-> - Added Code Mode support in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS
-> - Added `oidc.groups_jsonpath` to the Claude apps gateway, to read groups from the matching entries of a list of objects with a small subset of JSONPath (RFC 9535)
-> - Added an API connectivity section to `claude doctor` that reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested
-> - Added a n
+> - Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console
+> - Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console
+> - Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: r
 > 
-> ### v2.1.330
+> ### v2.1.335
 > ## What's changed
 > 
-> - Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway
+> - Added `claude mcp add --web` to add a remote MCP server as a claude.ai connector from your terminal, on paid plans
+> - Added Tab completion for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color` arguments; in these and the `/plugin` and `/config` menus, Enter runs what you typed unless you arrow to a row
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
 - `guides/agents.md`
-- `guides/commands.md`
 - `guides/hooks.md`
 - `guides/settings.md`
-- `guides/skills.md`
 - `templates/agent-template.md`
-- `templates/command-template.md`
-- `templates/skill-template.md`
 
 ---
 
@@ -84,21 +80,59 @@
 
 **Resumen:**
 > Changelog updated:
-> ## 2.1.332
+> ## 2.1.337
 > 
-> - Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names
-> - Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
-> - Added "Always deliver" to the prompt for held messages from other sessions
-> - Added a footer line that stays while a flagged message has your session on a different model, until you pick one with `/model`
-> - Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on
-> - Added a warning in VS Code and Desktop's Code tab when part of a session couldn't be saved, saying how to save it with `/compact`
-> - Added a notice in VS Code and Desktop's Code tab when a resumed session's earlier messages weren't loaded, as the terminal already shows
-> - Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you're signed in with a claude.ai account
-> - Fixed `claude auth login` reporting `Login successful.` when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk
-> - Fixed Read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a `.env` mounted by a locked secrets manager; the read now fails after 20 seconds
-> - Fixed turns ending in "Prompt is too long" after repeated auto-compaction failures when one more compaction at the context limit could have kept them going
-> - Fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary
-> - Fixed a freeze when a permission rule or hook condition with several wildcards was checked against a long command
+> - Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
+> - Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
+> - Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
+> - Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer
+> - Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation
+> - Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it
+> - Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow
+> - Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode
+> - Fixed a long pasted `!` command running twice after pasting it again to expand it
+> - Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off
+> - Fixed background sessions being restarted with "Session not responding" when they were only slow to start
+> - Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`
+> - Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open
+
+**Ficheros potencialmente afectados:**
+- `examples/settings.json`
+- `guides/agents.md`
+- `guides/commands.md`
+- `guides/hooks.md`
+- `guides/memory.md`
+- `guides/rules.md`
+- `guides/settings.md`
+- `guides/skills.md`
+- `templates/agent-template.md`
+- `templates/command-template.md`
+- `templates/rule-template.md`
+- `templates/skill-template.md`
+
+---
+
+## awesome-list (Awesome Claude Code)
+**Estado:** Cambios detectados
+**URL:** https://raw.githubusercontent.com/hesreallyhim/awesome-claude-code/main/README.md
+
+**Resumen:**
+> ![Awesome Claude Code](assets/awesome-claude-code-banner.png)
+> 
+> <!-- Awesome Claude Code -->
+> 
+> [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+> 
+> _A hand-picked collection of the finest of resources for the most awesome of agents, [Claude Code](https://code.claude.com/docs/), the undisputed champion of coding companions, from the unstoppable team at [Anthropic PBC](https://github.com/anthropics/claude-code). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins. Suitable for beginners and veterans, with an emphasis on code quality, security, and originality._
+> 
+> <br>
+> 
+> The current iteration of the list, such as you see it today, was launched with the express intent to highlight resources that were _not_ on the last iteration, and in particular to make selections from the list of recommendations. However, this is only temporary - resources will continue to be added over the coming weeks, and "legacy" resources will be migrated to the new format. So, if you had been featured on the list before, and you don't see your project now, that's the reason why - "legacy" resources that are still maintained and awesome will be added back in soon - _and_, in the meantime, they are also preserved (but will not be updated) in the [README_ALTERNATIVES](README_ALTERNATIVES/) directory.
+> 
+> <br>
+> 
+> 
+> ... (881 more lines)
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
