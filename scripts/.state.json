@@ -1,25 +1,25 @@
 {
   "sources": {
     "official-docs": {
-      "hash": "737125f2f89d91be8c6906b348f46f1dac2316f21cd2bc826e08f42f73c9173d",
-      "last_checked": "2026-12-07T08:15:28.305940+00:00"
+      "hash": "1bbcb8ba22604bc582011fbd48dd580957bef03a0a4935efeb783be0ae85f4f4",
+      "last_checked": "2026-12-14T08:17:49.987719+00:00"
     },
     "releases": {
-      "hash": "beae41ac6144e3b0ad5063c3af4f729f60b1852ca873004665ec044e45d31b68",
-      "last_checked": "2026-12-07T08:15:29.036994+00:00"
+      "hash": "2fcb4b619b386775f6aec48d84a86c55adf21e7b4718d6fd1022e442abb31825",
+      "last_checked": "2026-12-14T08:17:50.414870+00:00"
     },
     "changelog": {
-      "hash": "f7715b6653ee61de4e82c2de2db9e4aa50ce4c1bfdfe07f2fb65f9f04357b969",
-      "last_checked": "2026-12-07T08:15:29.107799+00:00"
+      "hash": "d29e246ecaf249bbda3dc5a876eb5233d3e3a9c6bd063183c6584055736383e4",
+      "last_checked": "2026-12-14T08:17:50.620334+00:00"
     },
     "skills-repo": {
       "hash": "09eb98b16dd8ca03144f9f8d7f1e1d3c7c7868a71a4a6a446d085370a8174b7a",
       "last_checked": "2026-03-09T08:20:37.563589+00:00"
     },
     "awesome-list": {
-      "hash": "5406de3bf052f1ce59b938d8e521c607228e76c56f5ae74c3001d5c6c3e48697",
-      "last_checked": "2026-12-07T08:15:29.720342+00:00"
+      "hash": "48184f0cf7c5edcd84bee89e2100e3fb863433eea855e35a2f8407b190b97dd3",
+      "last_checked": "2026-12-14T08:17:50.881191+00:00"
     }
   },
-  "last_run": "2026-12-07T08:15:29.720357+00:00"
+  "last_run": "2026-12-14T08:17:50.881209+00:00"
 }

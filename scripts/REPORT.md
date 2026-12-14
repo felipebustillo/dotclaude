@@ -1,4 +1,4 @@
-# Update Monitor Report — 2026-12-07
+# Update Monitor Report — 2026-12-14
 
 ## official-docs (Claude Code Official Docs Index)
 **Estado:** Cambios detectados
@@ -20,7 +20,7 @@
 > - [Claude Code changelog](https://code.claude.com/docs/en/changelog.md): Release notes for Claude Code, including new features, improvements, and bug fixes by version.
 > 
 > #### Core concepts
-> ... (425 more lines)
+> ... (439 more lines)
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
@@ -44,33 +44,36 @@
 
 **Resumen:**
 > Release content updated:
-> ### v2.1.337
+> ### v2.1.346
 > ## What's changed
 > 
-> - Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
-> - Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
-> - Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
-> - Added `built_in` to the MCP server details that hooks 
+> - Added `sandbox.allowNewRepositories` for macOS: with it on, sandboxed commands can clone or create git repositories inside your project
+> - Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next
+> - Added `OTEL_LOG_SYSTEM_PROMPTS`, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default
+> - Added `error.type`, request settings
 > 
-> ### v2.1.336
+> ### v2.1.345
 > ## What's changed
 > 
-> - Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console
-> - Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console
-> - Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: r
+> - Added a way to resume workflows that failed or that you stopped: press `p` in `/workflows`. Agents that had finished don't run again
+> - Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code
+> - Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in `/fast`
+> - Added automatic model switching for messages that safeguar
 > 
-> ### v2.1.335
+> ### v2.1.341
 > ## What's changed
 > 
-> - Added `claude mcp add --web` to add a remote MCP server as a claude.ai connector from your terminal, on paid plans
-> - Added Tab completion for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color` arguments; in these and the `/plugin` and `/config` menus, Enter runs what you typed unless you arrow to a row
+> - Added `customHeadersHelper`, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
 - `guides/agents.md`
-- `guides/hooks.md`
+- `guides/commands.md`
 - `guides/settings.md`
+- `guides/skills.md`
 - `templates/agent-template.md`
+- `templates/command-template.md`
+- `templates/skill-template.md`
 
 ---
 
@@ -80,34 +83,31 @@
 
 **Resumen:**
 > Changelog updated:
-> ## 2.1.337
+> ## 2.1.346
 > 
-> - Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
-> - Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
-> - Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
-> - Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer
-> - Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation
-> - Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it
-> - Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow
-> - Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode
-> - Fixed a long pasted `!` command running twice after pasting it again to expand it
-> - Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off
-> - Fixed background sessions being restarted with "Session not responding" when they were only slow to start
-> - Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`
-> - Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open
+> - Added `sandbox.allowNewRepositories` for macOS: with it on, sandboxed commands can clone or create git repositories inside your project
+> - Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next
+> - Added `OTEL_LOG_SYSTEM_PROMPTS`, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default
+> - Added `error.type`, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it
+> - Added `cc_entrypoint`, the name of the Claude Code app in use, to `metadata.user_id` in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out
+> - Fixed Claude often ignoring your next message after you press Esc on `/compact` or a `!` command, or `/rewind` to a command
+> - Fixed "Summarize from here" in `/rewind` losing part of the conversation when you pick a message that comes before an earlier summary
+> - Fixed long conversations failing with "Prompt is too long" after a large `CLAUDE.md` changes, and summaries being cut off at the end when the model reaches its output limit
+> - Fixed deleting a background session in `claude agents` also deleting a worktree that another session uses, with its uncommitted changes
+> - Fixed cloud and self-hosted sessions sometimes running an old message again after you press Stop, and Stop not ending a `/loop` that sets its own pace
+> - Fixed subagents ending early, without a result, after they start a Monitor, and sometimes losing their task when they're resumed
+> - Fixed commands with a `timeout` over 10 minutes being stopped early in `claude -p`, the Agent SDK and cloud sessions
+> - Fixed Claude sometimes undoing your edits to a file it wrote, after you mention only some lines of that file
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
 - `guides/agents.md`
 - `guides/commands.md`
 - `guides/hooks.md`
-- `guides/memory.md`
-- `guides/rules.md`
 - `guides/settings.md`
 - `guides/skills.md`
 - `templates/agent-template.md`
 - `templates/command-template.md`
-- `templates/rule-template.md`
 - `templates/skill-template.md`
 
 ---
@@ -132,7 +132,7 @@
 > <br>
 > 
 > 
-> ... (881 more lines)
+> ... (887 more lines)
 
 **Ficheros potencialmente afectados:**
 - `examples/settings.json`
